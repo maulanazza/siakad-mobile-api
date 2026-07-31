@@ -57,7 +57,18 @@ class RuanganController extends Controller
     public function destroy($id)
     {
         $this->cekRole(['admin', 'operator']);
-        Ruangan::findOrFail($id)->delete();
+        $ruangan = Ruangan::findOrFail($id);
+
+        foreach ($ruangan->jadwalKuliahs as $jadwal) {
+            foreach ($jadwal->krs as $krs) {
+                $krs->absensis()->delete();
+                $krs->nilai()->delete();
+            }
+            $jadwal->krs()->delete();
+        }
+        $ruangan->jadwalKuliahs()->delete();
+
+        $ruangan->delete();
         return redirect('/ruangan')->with('success', 'Ruangan berhasil dihapus');
     }
 }

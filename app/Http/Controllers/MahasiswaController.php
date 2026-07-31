@@ -86,14 +86,14 @@ class MahasiswaController extends Controller
         $this->cekRole(['admin']);
         $mahasiswa = Mahasiswa::findOrFail($id);
 
-        // Hapus data terkait dulu
+        \App\Models\FuzzyResult::where('mahasiswa_id', $mahasiswa->id)->delete();
+
         foreach ($mahasiswa->krs as $krs) {
             $krs->absensis()->delete();
             $krs->nilai()->delete();
         }
         $mahasiswa->krs()->delete();
 
-        // Baru hapus mahasiswa
         $mahasiswa->delete();
 
         return redirect('/mahasiswa')->with('success', 'Data berhasil dihapus');

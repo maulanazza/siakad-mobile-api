@@ -67,7 +67,18 @@ class DosenController extends Controller
     public function destroy($id)
     {
         $this->cekRole(['admin', 'operator']);
-        Dosen::findOrFail($id)->delete();
+        $dosen = Dosen::findOrFail($id);
+
+        foreach ($dosen->jadwalKuliahs as $jadwal) {
+            foreach ($jadwal->krs as $krs) {
+                $krs->absensis()->delete();
+                $krs->nilai()->delete();
+            }
+            $jadwal->krs()->delete();
+        }
+        $dosen->jadwalKuliahs()->delete();
+
+        $dosen->delete();
         return redirect('/dosen')->with('success', 'Data dosen berhasil dihapus');
     }
 }

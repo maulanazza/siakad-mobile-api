@@ -37,7 +37,7 @@
                     @if($data['krs']->isEmpty())
                         <p>Belum ada KRS terdaftar.</p>
                     @else
-                        <table class="table table-bordered">
+                    <table class="table table-bordered table-responsive mb-0">
                             <thead><tr><th>Mata Kuliah</th><th>Semester</th><th>Tahun Ajaran</th></tr></thead>
                             <tbody>
                                 @foreach($data['krs'] as $k)

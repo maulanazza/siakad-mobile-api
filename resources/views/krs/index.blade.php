@@ -11,7 +11,8 @@
 <div class="alert alert-success">{{ session('success') }}</div>
 @endif
 
-<table class="table table-bordered table-striped">
+<div class="table-responsive">
+<table class="table table-bordered table-striped mb-0">
     <thead class="table-dark">
         <tr>
             <th>No</th>
@@ -48,5 +49,6 @@
         @endforeach
     </tbody>
 </table>
+</div>
 
 @endsection

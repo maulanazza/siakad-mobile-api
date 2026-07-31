@@ -8,7 +8,8 @@
 <div class="alert alert-success">{{ session('success') }}</div>
 @endif
 
-<table class="table table-bordered table-striped">
+<div class="table-responsive">
+<table class="table table-bordered table-striped mb-0">
     <thead class="table-dark">
         <tr>
             <th>No</th>
@@ -25,15 +26,18 @@
             <td>{{ $r->kapasitas }} orang</td>
             <td>
                 <a href="/ruangan/{{ $r->id }}/edit" class="btn btn-warning btn-sm">Edit</a>
+                @if(in_array(auth()->user()->role, ['admin', 'operator']))
                 <form action="/ruangan/{{ $r->id }}" method="POST" style="display:inline">
                     @csrf
                     @method('DELETE')
                     <button class="btn btn-danger btn-sm" onclick="return confirm('Yakin hapus ruangan ini?')">Hapus</button>
                 </form>
+                @endif
             </td>
         </tr>
         @endforeach
     </tbody>
 </table>
+</div>
 
 @endsection

@@ -11,7 +11,8 @@
 <div class="alert alert-success">{{ session('success') }}</div>
 @endif
 
-<table class="table table-bordered table-striped">
+<div class="table-responsive">
+<table class="table table-bordered table-striped mb-0">
     <thead class="table-dark">
         <tr>
             <th>No</th>
@@ -31,8 +32,8 @@
         @foreach($nilais as $n)
         <tr>
             <td>{{ $loop->iteration }}</td>
-            <td>{{ $n->krs->mahasiswa->nama ?? '-' }}</td>
-            <td>{{ $n->krs->jadwalKuliah->mataKuliah->nama_matkul ?? '-' }}</td>
+            <td>{{ $n->krs?->mahasiswa?->nama ?? '-' }}</td>
+            <td>{{ $n->krs?->jadwalKuliah?->mataKuliah?->nama_matkul ?? '-' }}</td>
             <td>{{ $n->tugas }}</td>
             <td>{{ $n->uts }}</td>
             <td>{{ $n->uas }}</td>
@@ -52,5 +53,6 @@
         @endforeach
     </tbody>
 </table>
+</div>
 
 @endsection

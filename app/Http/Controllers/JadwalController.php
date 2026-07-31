@@ -49,7 +49,15 @@ class JadwalController extends Controller
     public function destroy($id)
     {
         $this->cekRole(['admin', 'dosen']);
-        JadwalKuliah::findOrFail($id)->delete();
+        $jadwal = JadwalKuliah::findOrFail($id);
+
+        foreach ($jadwal->krs as $krs) {
+            $krs->absensis()->delete();
+            $krs->nilai()->delete();
+        }
+        $jadwal->krs()->delete();
+
+        $jadwal->delete();
         return redirect('/jadwal')->with('success', 'Jadwal berhasil dihapus');
     }
 }

@@ -55,7 +55,18 @@ class MataKuliahController extends Controller
     public function destroy($id)
     {
         $this->cekRole(['admin', 'operator']);
-        MataKuliah::findOrFail($id)->delete();
+        $matkul = MataKuliah::findOrFail($id);
+
+        foreach ($matkul->jadwalKuliahs as $jadwal) {
+            foreach ($jadwal->krs as $krs) {
+                $krs->absensis()->delete();
+                $krs->nilai()->delete();
+            }
+            $jadwal->krs()->delete();
+        }
+        $matkul->jadwalKuliahs()->delete();
+
+        $matkul->delete();
         return redirect('/matkul')->with('success', 'Mata kuliah berhasil dihapus');
     }
 }
